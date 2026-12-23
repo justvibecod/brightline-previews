@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='14' height='14' fill='%2314171A'/%3E%3Crect x='18' width='14' height='14' fill='%231C3B5E'/%3E%3Crect y='18' width='14' height='14' fill='%2314171A'/%3E%3Crect x='19' y='19' width='12' height='12' fill='none' stroke='%2314171A' stroke-width='2'/%3E%3C/svg%3E">
+  <title>Pixel Interior — Careful Renovation in Singapore (Design Preview)</title>
+  <meta name="description" content="Design idea by BrightLine for Pixel Interior, an interior design and renovation firm in Woodlands, Singapore.">
+  <style>
+    @font-face {
+      font-family: 'Manrope';
+      src: url('./assets/fonts/Manrope-normal.woff2') format('woff2');
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'IBM Plex Mono';
+      src: url('./assets/fonts/IBMPlexMono-400.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'IBM Plex Mono';
+      src: url('./assets/fonts/IBMPlexMono-500.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #F4F5F6;
+      --surface: #FFFFFF;
+      --surface-alt: #ECEEF0;
+      --ink: #13171C;
+      --ink-muted: #49525C;
+      --ink-on-dark: #F4F6F8;
+      --ink-on-dark-muted: #B8C2CC;
+      --dark-band: #141B23;
+      --dark-panel: #1C2530;
+      --dark-line: #2F3C4A;
+      --line: #D5DAE0;
+      --line-strong: #B0B8C2;
+      --accent: #1B3B5F;
+      --accent-hover: #122842;
+      --accent-light: #8AB4E8;
+      --ok-bg: #EAF4EE;
+      --ok-ink: #144D2B;
+      --ok-border: #B4D7C0;
+      --err-bg: #FBECEC;
+      --err-ink: #8E1B1B;
+      --err-border: #E3B5B5;
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --container: 1200px;
+      --radius: 2px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 16px;
+      overflow-x: clip;
+      padding-bottom: 76px;
+    }
+
+    @media (min-width: 768px) { body { padding-bottom: 0; } }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .dark-section :focus-visible {
+      outline-color: var(--accent-light);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink);
+      color: var(--surface);
+      padding: 12px 18px;
+      z-index: 200;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; top: 12px; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding-inline: 20px;
+    }
+    @media (min-width: 768px) { .container { padding-inline: 32px; } }
+
+    /* Always readable preview bar */
+    .preview-bar {
+      background: var(--ink);
+      color: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      padding: 9px 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--dark-line);
+    }
+
+    /* Sticky architectural header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      min-height: 44px;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .desktop-nav a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 10px 4px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .desktop-nav a:hover { color: var(--ink); }
+    .desktop-nav a.btn-primary,
+    .desktop-nav a.btn-primary:hover {
+      color: var(--surface);
+      padding: 10px 20px;
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      padding: 12px 20px 20px;
+    }
+    .mobile-nav.is-open { display: block; }
+    .mobile-nav a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      border-bottom: 1px solid var(--line);
+    }
+    .mobile-nav a.mobile-nav-cta {
+      border-bottom: none;
+      margin-top: 14px;
+      justify-content: center;
+      color: var(--surface);
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav { display: flex; }
+      .nav-toggle { display: none; }
+      .mobile-nav { display: none !important; }
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 22px;
+      background: var(--accent);
+      color: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-primary--light {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--surface);
+    }
+    .btn-primary--light:hover {
+      background: var(--surface-alt);
+      border-color: var(--surface-alt);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 20px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background: var(--surface-alt);
+    }
+
+    .btn-full { width: 100%; }
+
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .placeholder-tag {
+      display: inline-block;
+      padding: 3px 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* HERO — Clean Swiss 50/50 Architectural Split (No tiled background gradient) */
+    .hero {
+      padding: 32px 0 44px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+    @media (min-width: 1024px) { .hero { padding: 52px 0 60px; } }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1.15fr;
+        gap: 44px;
+      }
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.07;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+
+    .hero-lead {
+      margin: 0 0 24px;
+      font-size: 17px;
+      color: var(--ink-muted);
+      max-width: 48ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--line-strong);
+      border-left: 1px solid var(--line-strong);
+      background: var(--surface);
+    }
+
+    .hero-fact {
+      padding: 14px 16px;
+      border-right: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .hero-fact strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .hero-fact span {
+      display: block;
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .frame-card {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      padding: 10px;
+    }
+
+    .frame-media {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-alt);
+      aspect-ratio: 16 / 9;
+    }
+
+    .frame-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .frame-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 4px 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    @media (min-width: 1024px) { .section { padding: 76px 0; } }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 32px;
+      max-width: 64ch;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 16px;
+    }
+
+    /* SECTION 2: Interactive Scroll-Driven Bare Concrete -> Grid -> Finished Assembly */
+    .assembly-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .assembly-layout {
+        grid-template-columns: 1.35fr 0.85fr;
+        gap: 40px;
+      }
+      .assembly-stage-wrap {
+        position: sticky;
+        top: 88px;
+      }
+    }
+
+    .assembly-stage {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      padding: 12px;
+    }
+
+    /* All 3 raster layers stay at opacity: 1 and reveal via clip-path so zero buried rasters exist */
+    .assembly-viewport {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      --mosaic-wipe: 0%;
+      --final-wipe: 0%;
+    }
+
+    .assembly-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #layer-blueprint { z-index: 1; }
+    #layer-mosaic {
+      z-index: 2;
+      clip-path: inset(0 calc(100% - var(--mosaic-wipe)) 0 0);
+      -webkit-clip-path: inset(0 calc(100% - var(--mosaic-wipe)) 0 0);
+    }
+    #layer-final {
+      z-index: 3;
+      clip-path: inset(0 calc(100% - var(--final-wipe)) 0 0);
+      -webkit-clip-path: inset(0 calc(100% - var(--final-wipe)) 0 0);
+    }
+
+    .assembly-controls {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .stage-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .stage-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .scrubber-row label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .scrubber-row input[type="range"] {
+      flex: 1;
+      height: 44px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .sync-btn {
+      display: none;
+      min-height: 44px;
+      padding: 6px 12px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sync-btn.is-visible { display: inline-flex; align-items: center; }
+
+    .assembly-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .assembly-step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--line);
+      padding: 20px;
+      transition: border-color 0.2s ease;
+    }
+
+    @media (min-width: 1024px) {
+      .assembly-step {
+        min-height: 210px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+    }
+
+    .assembly-step.is-active {
+      border-color: var(--line-strong);
+      border-left-color: var(--accent);
+      border-left-width: 3px;
+    }
+
+    .assembly-step h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .assembly-step p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+
+    /* SECTION 3: Selected Projects (Asymmetrical Architectural Grid) */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .projects-grid {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 24px;
+      }
+      .project-item--wide { grid-column: span 12; }
+      .project-item--half-a { grid-column: span 7; }
+      .project-item--half-b { grid-column: span 5; }
+    }
+
+    .project-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-photo {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    @media (min-width: 768px) {
+      .project-item--wide .project-photo { aspect-ratio: 21 / 9; }
+      .project-item--half-a .project-photo,
+      .project-item--half-b .project-photo {
+        aspect-ratio: auto;
+        height: 340px;
+      }
+    }
+
+    .project-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .project-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .project-body h3 { margin: 0; font-size: 18px; font-weight: 700; }
+    .project-body p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+
+    /* SECTION 4: Services Specification Ledger */
+    .services-list {
+      background: var(--surface);
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 20px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .service-row:last-child { border-bottom: none; }
+
+    @media (min-width: 768px) {
+      .service-row {
+        grid-template-columns: 110px 1.1fr 1.6fr auto;
+        align-items: baseline;
+        gap: 20px;
+        padding: 22px 24px;
+      }
+    }
+
+    .service-cat {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .service-title { margin: 0; font-size: 17px; font-weight: 700; }
+    .service-desc { margin: 0; font-size: 15px; color: var(--ink-muted); }
+
+    /* SECTION 5: How It Works (4-Step Track) */
+    .process-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--line-strong);
+      border-left: 1px solid var(--line-strong);
+      background: var(--surface);
+    }
+
+    @media (min-width: 768px) { .process-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .process-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .process-step {
+      padding: 24px 20px;
+      border-right: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .process-step h3 { margin: 0 0 8px; font-size: 17px; font-weight: 700; }
+    .process-step p { margin: 0; font-size: 14px; color: var(--ink-muted); }
+
+    /* SECTION 6: Google Rating Band */
+    .rating-band {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      padding: 28px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .rating-band {
+        grid-template-columns: auto 1fr auto;
+        padding: 36px 40px;
+        gap: 36px;
+      }
+    }
+
+    .rating-score {
+      font-size: 52px;
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .rating-stars {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-top: 6px;
+    }
+
+    .rating-copy h2 { margin: 0 0 6px; font-size: 22px; }
+    .rating-copy p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+
+    /* SECTION 7: Dark Blueprint-Navy Quote & Contact Band (Distinct from Reborn's light editorial layout) */
+    .dark-section {
+      background: var(--dark-band);
+      color: var(--ink-on-dark);
+      padding: 64px 0;
+      border-bottom: 1px solid var(--dark-line);
+    }
+
+    .quote-contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 900px) {
+      .quote-contact-grid {
+        grid-template-columns: 1.3fr 0.8fr;
+        gap: 44px;
+      }
+    }
+
+    .dark-panel {
+      background: var(--dark-panel);
+      border: 1px solid var(--dark-line);
+      padding: 24px;
+    }
+    @media (min-width: 768px) { .dark-panel { padding: 32px; } }
+
+    .dark-panel h2 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      color: var(--ink-on-dark);
+    }
+
+    .dark-panel-lead {
+      margin: 0;
+      color: var(--ink-on-dark-muted);
+      font-size: 15px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    @media (min-width: 600px) {
+      .field-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-on-dark);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid var(--dark-line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+    }
+
+    .field textarea { min-height: 96px; resize: vertical; }
+
+    .field input.field-invalid,
+    .field select.field-invalid,
+    .field textarea.field-invalid {
+      border: 2px solid var(--err-ink);
+      background: var(--err-bg);
+    }
+
+    .field-error {
+      font-size: 13px;
+      color: #FCA5A5;
+      min-height: 18px;
+    }
+
+    .form-status {
+      margin-top: 16px;
+      padding: 14px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      display: none;
+    }
+    .form-status.is-error {
+      display: block;
+      background: var(--err-bg);
+      color: var(--err-ink);
+      border-color: var(--err-border);
+    }
+    .form-status.is-preview {
+      display: block;
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border-color: var(--ok-border);
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 24px;
+      border-top: 1px solid var(--dark-line);
+    }
+
+    .contact-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--dark-line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-list .mono-label { color: var(--ink-on-dark-muted); }
+
+    .contact-list a {
+      font-weight: 600;
+      color: var(--ink-on-dark);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      width: fit-content;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--ink);
+      color: var(--ink-on-dark-muted);
+      padding: 24px 0 32px;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Mobile thumb-zone bar (appears only after scrolling past hero) */
+    .mobile-cta-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 80;
+      background: var(--surface);
+      border-top: 1px solid var(--line-strong);
+      padding: 10px 16px;
+      display: flex;
+      gap: 10px;
+      transform: translateY(110%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.22s ease, opacity 0.22s ease, visibility 0.22s ease;
+    }
+    .mobile-cta-bar.is-visible {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .mobile-cta-bar .btn-primary { width: 100%; }
+
+    @media (min-width: 768px) { .mobile-cta-bar { display: none; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .assembly-step, .btn-primary, .btn-secondary, .mobile-cta-bar { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <div class="preview-bar" role="note">
+    Design idea by BrightLine. Not the official website.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Pixel Interior home">Pixel Interior</a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#assembly">How a Room Builds</a>
+        <a href="#work">Selected Projects</a>
+        <a href="#services">Services</a>
+        <a href="#process">How It Works</a>
+        <a href="#quote">Quote</a>
+        <a class="btn-primary" href="https://wa.me/6587728809?text=Hi%20Pixel%20Interior%2C%20I%27d%20like%20to%20enquire%20about%20a%20home%20renovation%20quote." target="_blank" rel="noopener noreferrer">Get a quote on WhatsApp</a>
+      </nav>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav">
+        Menu
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <a href="#assembly">How a Room Builds</a>
+      <a href="#work">Selected Projects</a>
+      <a href="#services">Services</a>
+      <a href="#process">How It Works</a>
+      <a href="#reviews">Google Rating</a>
+      <a href="#quote">Quote Form</a>
+      <a href="#contact">Contact</a>
+      <a class="btn-primary mobile-nav-cta" href="https://wa.me/6587728809?text=Hi%20Pixel%20Interior%2C%20I%27d%20like%20to%20enquire%20about%20a%20home%20renovation%20quote." target="_blank" rel="noopener noreferrer">Get a quote on WhatsApp</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <h1>Careful renovation, easy to start.</h1>
+          <p class="hero-lead">
+            Interior design and renovation for HDB, BTO, resale flats and condos in Singapore. Clear measurements, tidy workmanship, and a straightforward quote from the first message.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://wa.me/6587728809?text=Hi%20Pixel%20Interior%2C%20I%27d%20like%20to%20enquire%20about%20a%20home%20renovation%20quote." target="_blank" rel="noopener noreferrer">Get a quote on WhatsApp</a>
+            <a class="btn-secondary" href="#assembly">See how a room builds</a>
+          </div>
+
+          <div class="hero-facts" aria-label="Key studio details">
+            <div class="hero-fact">
+              <strong>5.0 / 5.0</strong>
+              <span>24 Google reviews (checked 22 Dec 2026)</span>
+            </div>
+            <div class="hero-fact">
+              <strong>Woodlands, Singapore</strong>
+              <span>Proposed homepage for pixel-interior.com</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="frame-card">
+          <div class="frame-media">
+            <img src="./assets/img/hero-final.webp?v=2" alt="Modern Singapore HDB and condo living and dining room concept visual (Placeholder photo)" width="1280" height="720" fetchpriority="high">
+          </div>
+          <figcaption class="frame-caption">
+            <span class="placeholder-tag">Placeholder photo · Concept visual</span>
+            <span>Finished BTO / condo living room concept</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- DYNAMIC SCROLL-DRIVEN HOME ASSEMBLY -->
+    <section class="section" id="assembly" aria-labelledby="assembly-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="assembly-heading">Watch a bare BTO flat sharpen into a finished home.</h2>
+          <p>Scroll through the three stages—or scrub below—to see raw Singapore BTO concrete assemble into architectural grid blocks and a completed living room.</p>
+        </div>
+
+        <div class="assembly-layout">
+          <div class="assembly-stage-wrap">
+            <div class="assembly-stage">
+              <div class="assembly-viewport" id="assembly-viewport">
+                <img id="layer-blueprint" class="assembly-layer" src="./assets/img/hero-blueprint.webp?v=2" alt="Bare concrete Singapore BTO flat shell before renovation (Placeholder photo)" width="1280" height="720">
+                <img id="layer-mosaic" class="assembly-layer" src="./assets/img/hero-mosaic.webp?v=2" alt="" aria-hidden="true" width="1280" height="720">
+                <img id="layer-final" class="assembly-layer" src="./assets/img/hero-final.webp?v=2" alt="Finished modern Singapore living room (Placeholder photo)" width="1280" height="720">
+              </div>
+
+              <div class="frame-caption">
+                <span class="placeholder-tag">Placeholder photo · Concept visual</span>
+                <span id="assembly-readout">Stage 1 of 3 · Bare concrete BTO shell</span>
+              </div>
+
+              <div class="assembly-controls">
+                <div class="stage-tabs" role="group" aria-label="Choose build stage">
+                  <button type="button" class="stage-btn" data-stage="0" aria-pressed="true">Bare Concrete</button>
+                  <button type="button" class="stage-btn" data-stage="50" aria-pressed="false">Grid &amp; Blocks</button>
+                  <button type="button" class="stage-btn" data-stage="100" aria-pressed="false">Sharp Finish</button>
+                </div>
+                <div class="scrubber-row">
+                  <label for="assembly-range">Build progress</label>
+                  <input type="range" id="assembly-range" min="0" max="100" value="0" aria-label="Scrub room assembly from bare concrete to finished room">
+                  <button type="button" class="sync-btn" id="sync-scroll-btn">Follow scroll</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="assembly-steps">
+            <article class="assembly-step is-active" data-step="0">
+              <h3>Bare concrete mapped on the grid</h3>
+              <p>Before hacking or carpentry begins, floorplan clearances, door swings, air-con trunking and electrical sockets are checked down to the millimetre.</p>
+            </article>
+
+            <article class="assembly-step" data-step="1">
+              <h3>Tiling, partitions and built-ins lock in</h3>
+              <p>Wet works, waterproofing, kitchen cabinets and wardrobes come together in sequence so trades do not hold each other up.</p>
+            </article>
+
+            <article class="assembly-step" data-step="2">
+              <h3>Clean lines, checked room by room</h3>
+              <p>Lighting, hardware, laminates and touch-ups are inspected together before keys are handed back, ready to move in.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED PROJECTS -->
+    <section class="section" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="work-heading">Selected projects built for daily living.</h2>
+          <p>Sample layout showing how Pixel Interior's completed HDB, BTO, resale and condo homes will sit here once project photos are confirmed.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-item project-item--wide">
+            <div class="project-photo">
+              <img src="./assets/img/project-1.webp" alt="Modern living and dining area with clean timber carpentry (Placeholder photo)" width="960" height="720" loading="lazy">
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="placeholder-tag">Placeholder photo</span>
+                <span class="mono-label">Sample project slot</span>
+              </div>
+              <h3>Living &amp; Dining Carpentry</h3>
+              <p>Clean storage lines, concealed wiring and balanced daylight for an open-plan resale or BTO layout. Replace with Pixel Interior's own unit details.</p>
+            </div>
+          </article>
+
+          <article class="project-item project-item--half-a">
+            <div class="project-photo">
+              <img src="./assets/img/project-2.webp" alt="Interior architectural 3D joinery and layout study (Placeholder photo)" width="960" height="720" loading="lazy">
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="placeholder-tag">Placeholder photo</span>
+                <span class="mono-label">Sample project slot</span>
+              </div>
+              <h3>Space Planning &amp; 3D Study</h3>
+              <p>Clear layout drawings and 3D views before carpentry fabrication starts, so homeowners know what is being built.</p>
+            </div>
+          </article>
+
+          <article class="project-item project-item--half-b">
+            <div class="project-photo">
+              <img src="./assets/img/project-3.webp" alt="Curated timber, stone and laminate material samples (Placeholder photo)" width="960" height="720" loading="lazy">
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="placeholder-tag">Placeholder photo</span>
+                <span class="mono-label">Sample project slot</span>
+              </div>
+              <h3>Material &amp; Finish Selection</h3>
+              <p>Durable laminates, stone countertops and matte hardware chosen for easy upkeep in Singapore homes.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="services-heading">Services Pixel Interior can take on.</h2>
+          <p>Common Singapore renovation scopes shown below as <strong>Sample, to be confirmed</strong> with Pixel Interior.</p>
+        </div>
+
+        <div class="services-list">
+          <div class="service-row">
+            <span class="service-cat">Full Flat</span>
+            <h3 class="service-title">Whole-Unit Renovation</h3>
+            <p class="service-desc">Full planning, hacking, masonry, plumbing, electrical and painting for BTO, resale HDB and condos.</p>
+            <span class="placeholder-tag">Sample, to be confirmed</span>
+          </div>
+          <div class="service-row">
+            <span class="service-cat">Wet Area</span>
+            <h3 class="service-title">Kitchen Renovation</h3>
+            <p class="service-desc">Cabinetry, quartz or sintered stone tops, backsplash tiling, sink and hob installation.</p>
+            <span class="placeholder-tag">Sample, to be confirmed</span>
+          </div>
+          <div class="service-row">
+            <span class="service-cat">Wet Area</span>
+            <h3 class="service-title">Bathrooms &amp; Waterproofing</h3>
+            <p class="service-desc">Tile overlay or hacking, waterproofing, glass shower screens, vanities and sanitary fittings.</p>
+            <span class="placeholder-tag">Sample, to be confirmed</span>
+          </div>
+          <div class="service-row">
+            <span class="service-cat">Woodwork</span>
+            <h3 class="service-title">Custom Carpentry</h3>
+            <p class="service-desc">Full-height wardrobes, shoe cabinets, study desks, TV consoles and concealed storage.</p>
+            <span class="placeholder-tag">Sample, to be confirmed</span>
+          </div>
+          <div class="service-row">
+            <span class="service-cat">Finishes</span>
+            <h3 class="service-title">Flooring, Ceiling &amp; Lighting</h3>
+            <p class="service-desc">Vinyl or tile flooring, false ceilings, cove lighting and practical electrical point placement.</p>
+            <span class="placeholder-tag">Sample, to be confirmed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="process" aria-labelledby="process-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="process-heading">Four straightforward steps from floorplan to handover.</h2>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-step">
+            <h3>1. Send your floorplan</h3>
+            <p>Share your HDB or condo floorplan on WhatsApp along with your rough scope and target move-in date.</p>
+          </article>
+          <article class="process-step">
+            <h3>2. Meet &amp; review scope</h3>
+            <p>Walk through layout options, material samples and a clear line-by-line quotation before committing.</p>
+          </article>
+          <article class="process-step">
+            <h3>3. Site works &amp; carpentry</h3>
+            <p>Hacking, tiling, electrical and carpentry are coordinated in order with progress updates along the way.</p>
+          </article>
+          <article class="process-step">
+            <h3>4. Inspect &amp; move in</h3>
+            <p>Walk through every room together to check alignment, doors, fittings and touch-ups before handover.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOOGLE RATING -->
+    <section class="section" id="reviews" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="rating-band">
+          <div>
+            <div class="rating-score">5.0</div>
+            <div class="rating-stars" aria-label="5.0 out of 5 stars">★★★★★</div>
+          </div>
+          <div class="rating-copy">
+            <h2 id="reviews-heading">5.0 stars from 24 Google reviews</h2>
+            <p>Verified Google rating for Pixel Interior in Woodlands, Singapore (checked 22 Dec 2026). Real homeowner reviews can be linked directly here once approved.</p>
+          </div>
+          <div>
+            <a class="btn-primary" href="https://wa.me/6587728809?text=Hi%20Pixel%20Interior%2C%20I%27d%20like%20to%20enquire%20about%20a%20home%20renovation%20quote." target="_blank" rel="noopener noreferrer">Get a quote on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK ARCHITECTURAL QUOTE & CONTACT BAND -->
+    <section class="dark-section" id="quote" aria-labelledby="quote-heading">
+      <div class="container quote-contact-grid">
+        <div class="dark-panel">
+          <h2 id="quote-heading">Request a renovation quote</h2>
+          <p class="dark-panel-lead">Tell us your unit type and what you plan to renovate. Or message directly on WhatsApp for a faster reply.</p>
+
+          <form id="quote-form" novalidate>
+            <div class="field-grid">
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="q-name">Your name *</label>
+                  <input type="text" id="q-name" name="name" autocomplete="name" aria-describedby="err-name" required>
+                  <span class="field-error" id="err-name"></span>
+                </div>
+                <div class="field">
+                  <label for="q-phone">WhatsApp or phone *</label>
+                  <input type="tel" id="q-phone" name="phone" autocomplete="tel" placeholder="+65 9XXX XXXX" aria-describedby="err-phone" required>
+                  <span class="field-error" id="err-phone"></span>
+                </div>
+              </div>
+
+              <div class="field-grid-2">
+                <div class="field">
+                  <label for="q-property">Property type *</label>
+                  <select id="q-property" name="property" aria-describedby="err-property" required>
+                    <option value="">Select property type</option>
+                    <option value="HDB BTO">HDB BTO</option>
+                    <option value="HDB Resale">HDB Resale</option>
+                    <option value="Condo / EC">Condo / EC</option>
+                    <option value="Landed">Landed</option>
+                    <option value="Commercial">Commercial</option>
+                  </select>
+                  <span class="field-error" id="err-property"></span>
+                </div>
+                <div class="field">
+                  <label for="q-keys">Key collection / target start</label>
+                  <input type="text" id="q-keys" name="keys" placeholder="e.g. Q2 2027 or already collected">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="q-scope">What areas are you renovating? *</label>
+                <textarea id="q-scope" name="scope" placeholder="e.g. 4-room resale kitchen, two bathrooms and master wardrobe" aria-describedby="err-scope" required></textarea>
+                <span class="field-error" id="err-scope"></span>
+              </div>
+
+              <div>
+                <button type="submit" class="btn-primary btn-primary--light">Send preview enquiry</button>
+              </div>
+            </div>
+
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <aside class="dark-panel" id="contact" aria-labelledby="contact-heading">
+          <h2 id="contact-heading">Contact Pixel Interior</h2>
+          <p class="dark-panel-lead">Interior design and renovation firm in Woodlands, Singapore.</p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="mono-label">Location</span>
+              <span>Woodlands, Singapore</span>
+            </li>
+            <li>
+              <span class="mono-label">WhatsApp</span>
+              <a href="https://wa.me/6587728809?text=Hi%20Pixel%20Interior%2C%20I%27d%20like%20to%20enquire%20about%20a%20home%20renovation%20quote." target="_blank" rel="noopener noreferrer">+65 8772 8809</a>
+            </li>
+            <li>
+              <span class="mono-label">Email</span>
+              <a href="mailto:amin@pixel-interior.com">amin@pixel-interior.com</a>
+            </li>
+            <li>
+              <span class="mono-label">Google Rating</span>
+              <span>5.0 stars from 24 Google reviews (checked 22 Dec 2026)</span>
+            </li>
+          </ul>
+
+          <a class="btn-primary btn-primary--light btn-full" href="https://wa.me/6587728809?text=Hi%20Pixel%20Interior%2C%20I%27d%20like%20to%20enquire%20about%20a%20home%20renovation%20quote." target="_blank" rel="noopener noreferrer">Get a quote on WhatsApp</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Pixel Interior · Woodlands, Singapore</span>
+      <span>Design idea by BrightLine. Not the official website. Placeholder photos used.</span>
+    </div>
+  </footer>
+
+  <div class="mobile-cta-bar" id="mobile-cta-bar" aria-label="Quick contact">
+    <a class="btn-primary" href="https://wa.me/6587728809?text=Hi%20Pixel%20Interior%2C%20I%27d%20like%20to%20enquire%20about%20a%20home%20renovation%20quote." target="_blank" rel="noopener noreferrer">Get a quote on WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Accessible mobile menu (Enter, Tab, Shift+Tab, Escape)
+      var navToggle = document.getElementById('nav-toggle');
+      var mobileNav = document.getElementById('mobile-nav');
+      if (navToggle && mobileNav) {
+        var navLinks = Array.prototype.slice.call(mobileNav.querySelectorAll('a'));
+
+        function setMenu(open) {
+          mobileNav.classList.toggle('is-open', open);
+          navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          navToggle.textContent = open ? 'Close' : 'Menu';
+        }
+
+        navToggle.addEventListener('click', function () {
+          setMenu(!mobileNav.classList.contains('is-open'));
+        });
+
+        navToggle.addEventListener('keydown', function (e) {
+          if (e.key === 'Tab' && !e.shiftKey && mobileNav.classList.contains('is-open') && navLinks.length) {
+            e.preventDefault();
+            navLinks[0].focus();
+          }
+        });
+
+        mobileNav.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            setMenu(false);
+            navToggle.focus();
+          } else if (e.key === 'Tab' && e.shiftKey && document.activeElement === navLinks[0]) {
+            e.preventDefault();
+            navToggle.focus();
+          }
+        });
+
+        document.addEventListener('focusin', function (e) {
+          if (mobileNav.classList.contains('is-open') && !mobileNav.contains(e.target) && e.target !== navToggle) {
+            setMenu(false);
+          }
+        });
+
+        navLinks.forEach(function (link) {
+          link.addEventListener('click', function () { setMenu(false); });
+        });
+      }
+
+      // 1b. Reveal mobile sticky CTA only after scrolling past hero
+      var mobileBar = document.getElementById('mobile-cta-bar');
+      var heroEl = document.getElementById('top');
+      if (mobileBar && heroEl) {
+        function syncMobileBar() {
+          var rect = heroEl.getBoundingClientRect();
+          mobileBar.classList.toggle('is-visible', rect.bottom < 120);
+        }
+        window.addEventListener('scroll', syncMobileBar, { passive: true });
+        syncMobileBar();
+      }
+
+      // 2. Dynamic Scroll-Driven Clip-Path Assembly (Bare Concrete -> Grid Blocks -> Finished)
+      var viewport = document.getElementById('assembly-viewport');
+      var rangeInput = document.getElementById('assembly-range');
+      var syncBtn = document.getElementById('sync-scroll-btn');
+      var readout = document.getElementById('assembly-readout');
+      var stageBtns = Array.prototype.slice.call(document.querySelectorAll('.stage-btn'));
+      var stepCards = Array.prototype.slice.call(document.querySelectorAll('.assembly-step'));
+      var assemblySection = document.getElementById('assembly');
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var manualOverride = false;
+      var lastRendered = -1;
+
+      function renderAssembly(pct) {
+        var clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        if (clamped === lastRendered) return;
+        lastRendered = clamped;
+
+        // 0..50 sweeps architectural mosaic grid over bare concrete; 50..100 sweeps sharp finished room over mosaic
+        var mosaicWipe = Math.min(100, clamped * 2);
+        var finalWipe = Math.max(0, (clamped - 45) / 55 * 100);
+
+        if (viewport) {
+          viewport.style.setProperty('--mosaic-wipe', mosaicWipe.toFixed(1) + '%');
+          viewport.style.setProperty('--final-wipe', finalWipe.toFixed(1) + '%');
+        }
+
+        var activeIdx = clamped < 34 ? 0 : (clamped < 74 ? 1 : 2);
+        var labels = [
+          'Stage 1 of 3 · Bare concrete BTO shell',
+          'Stage 2 of 3 · Carpentry & architectural grid',
+          'Stage 3 of 3 · Sharp finished room'
+        ];
+        if (readout) readout.textContent = labels[activeIdx];
+        if (rangeInput && document.activeElement !== rangeInput) {
+          rangeInput.value = String(clamped);
+        }
+
+        stageBtns.forEach(function (btn, idx) {
+          btn.setAttribute('aria-pressed', idx === activeIdx ? 'true' : 'false');
+        });
+        stepCards.forEach(function (card, idx) {
+          card.classList.toggle('is-active', idx === activeIdx);
+        });
+      }
+
+      function setManual(val) {
+        manualOverride = true;
+        if (syncBtn && !reducedMotion) syncBtn.classList.add('is-visible');
+        renderAssembly(val);
+      }
+
+      stageBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setManual(Number(btn.dataset.stage));
+        });
+      });
+
+      if (rangeInput) {
+        rangeInput.addEventListener('input', function () {
+          setManual(Number(rangeInput.value));
+        });
+      }
+
+      if (syncBtn) {
+        syncBtn.addEventListener('click', function () {
+          manualOverride = false;
+          syncBtn.classList.remove('is-visible');
+          onScroll();
+        });
+      }
+
+      var ticking = false;
+      function onScroll() {
+        if (manualOverride || reducedMotion || !assemblySection) return;
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(function () {
+            var rect = assemblySection.getBoundingClientRect();
+            var vh = window.innerHeight || 800;
+            var travel = Math.max(1, rect.height - vh * 0.55);
+            var progress = ((vh * 0.35 - rect.top) / travel) * 100;
+            renderAssembly(progress);
+            ticking = false;
+          });
+        }
+      }
+
+      if (!reducedMotion && assemblySection) {
+        renderAssembly(0);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      } else {
+        renderAssembly(100);
+      }
+
+      // 3. Preview Quote Form Validation (never sends or stores data)
+      var form = document.getElementById('quote-form');
+      var statusEl = document.getElementById('form-status');
+      if (form && statusEl) {
+        var fields = [
+          { el: document.getElementById('q-name'), err: document.getElementById('err-name'), check: function (v) { return v.trim().length > 0; }, msg: 'Please enter your name.' },
+          { el: document.getElementById('q-phone'), err: document.getElementById('err-phone'), check: function (v) { return v.replace(/\D/g, '').length >= 8; }, msg: 'Please enter a valid 8-digit Singapore phone or WhatsApp number.' },
+          { el: document.getElementById('q-property'), err: document.getElementById('err-property'), check: function (v) { return Boolean(v); }, msg: 'Please choose your property type.' },
+          { el: document.getElementById('q-scope'), err: document.getElementById('err-scope'), check: function (v) { return v.trim().length > 0; }, msg: 'Please share a short note on what you want to renovate.' }
+        ];
+
+        function clearField(item) {
+          item.el.classList.remove('field-invalid');
+          item.el.removeAttribute('aria-invalid');
+          item.err.textContent = '';
+        }
+
+        fields.forEach(function (item) {
+          var ev = item.el.tagName === 'SELECT' ? 'change' : 'input';
+          item.el.addEventListener(ev, function () {
+            if (item.check(item.el.value)) clearField(item);
+          });
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var firstInvalid = null;
+          fields.forEach(function (item) {
+            clearField(item);
+            if (!item.check(item.el.value)) {
+              item.el.classList.add('field-invalid');
+              item.el.setAttribute('aria-invalid', 'true');
+              item.err.textContent = item.msg;
+              if (!firstInvalid) firstInvalid = item.el;
+            }
+          });
+
+          if (firstInvalid) {
+            statusEl.className = 'form-status is-error';
+            statusEl.textContent = 'Please fill in the highlighted fields before continuing.';
+            firstInvalid.focus();
+            return;
+          }
+
+          statusEl.className = 'form-status is-preview';
+          statusEl.textContent = 'This is a preview, nothing was sent.';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
