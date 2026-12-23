@@ -450,7 +450,7 @@
       }
       .reborn-stage-sticky {
         position: sticky;
-        top: 90px;
+        top: 122px;
       }
     }
 
@@ -990,6 +990,14 @@
 
     @media (min-width: 768px) { .mobile-cta-bar { display: none; } }
 
+
+    /* Disclosure bar stays visible while scrolling */
+    html { scroll-padding-top: 64px; }
+    .preview-bar { position: sticky; top: 0; z-index: 95; height: 32px; padding: 0 8px; line-height: 31px; font-size: 12px; letter-spacing: 0; white-space: nowrap; overflow: hidden; }
+    .masthead { top: 32px; }
+    .mobile-nav { max-height: calc(100vh - 100px); overflow-y: auto; }
+    @media (max-width: 359px) { .preview-bar { font-size: 11px; } }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .btn-primary, .btn-outline, .mobile-cta-bar { transition: none !important; }
@@ -1041,7 +1049,7 @@
             <p class="hero-eyebrow">Boon Lay Way, Singapore · 5.0 ★ from 239 Google reviews</p>
             <h1>The firm behind the <span>S$500,000</span> Hougang flat.</h1>
             <p class="hero-sub">
-              Interior design and renovation for HDB resale flats, BTO homes and condos across Singapore—rebuilding lived-in spaces with calm proportion and lasting carpentry.
+              Our founder, Hengky, designed it as his own home. We design and renovate HDB flats and condos across Singapore.
             </p>
 
             <div class="hero-actions">
@@ -1056,7 +1064,7 @@
             </div>
             <figcaption class="hero-figcaption">
               <span class="placeholder-note">Placeholder photo · Concept visual</span>
-              <span>Replace with Reborn Interior's Hougang flat photo</span>
+              <span>Not the Hougang flat. Your real photo goes here</span>
             </figcaption>
           </figure>
         </div>
@@ -1078,33 +1086,33 @@
         <div class="story-header">
           <h2 id="hougang-heading">The S$500,000 Hougang flat renovation</h2>
           <p>
-            Scroll through this chapter—or drag the handle across the frame—to watch an older flat rebuild from bare shell to finished home. Missing Hougang flat details are marked clearly for confirmation.
+            Founder Hengky designed this 5-room flat as his own home. Scroll, or drag the handle, to go from design sketch to finished room.
           </p>
         </div>
 
         <div class="reborn-layout">
           <div class="reborn-stage-sticky">
-            <div class="wipe-frame" id="wipe-frame" role="region" aria-label="Interactive before and after home rebuild">
-              <img class="wipe-img wipe-before" src="./assets/img/hougang-before.webp?v=2" alt="Illustrative bare-shell renovation before stage (Placeholder photo)" width="1200" height="900">
+            <div class="wipe-frame" id="wipe-frame" role="region" aria-label="Interactive sketch to finished room comparison">
+              <img class="wipe-img wipe-before" src="./assets/img/hougang-before.webp?v=2" alt="Grey design sketch of a living and dining room (Placeholder image)" width="1200" height="900">
               <img class="wipe-img wipe-after" id="wipe-after-img" src="./assets/img/hougang-after.webp?v=2" alt="Finished warm Singapore resale flat concept visual (Placeholder photo)" width="1200" height="900">
               <div class="wipe-divider" aria-hidden="true"></div>
               <div class="wipe-handle" aria-hidden="true">↔</div>
             </div>
 
             <div class="wipe-bar-meta">
-              <span>Placeholder photo · Replace with Reborn Interior's Hougang flat photos</span>
-              <span id="wipe-readout">50% Reborn · Mid-build progress</span>
+              <span>Placeholder photo, not the Hougang flat · Your real photos go here</span>
+              <span id="wipe-readout">50% · Taking shape</span>
             </div>
 
             <div class="wipe-controls">
-              <div class="wipe-presets" role="group" aria-label="Choose rebuild stage">
-                <button type="button" class="preset-btn" data-pos="12" aria-pressed="false">Before · Bare Shell</button>
-                <button type="button" class="preset-btn" data-pos="50" aria-pressed="true">Mid-Build · 50%</button>
-                <button type="button" class="preset-btn" data-pos="92" aria-pressed="false">After · Reborn</button>
+              <div class="wipe-presets" role="group" aria-label="Choose stage">
+                <button type="button" class="preset-btn" data-pos="12" aria-pressed="false">Sketch</button>
+                <button type="button" class="preset-btn" data-pos="50" aria-pressed="true">Halfway</button>
+                <button type="button" class="preset-btn" data-pos="92" aria-pressed="false">Finished</button>
               </div>
               <div class="wipe-slider-row">
-                <label for="wipe-range">Slide rebuild</label>
-                <input type="range" id="wipe-range" min="0" max="100" value="50" aria-label="Control before-to-after home rebuild reveal">
+                <label for="wipe-range">Sketch to finished</label>
+                <input type="range" id="wipe-range" min="0" max="100" value="50" aria-label="Reveal the finished room">
                 <button type="button" class="sync-btn" id="sync-scroll-btn">Follow scroll</button>
               </div>
             </div>
@@ -1113,8 +1121,8 @@
           <div class="story-notes">
             <ul class="story-fact-list" aria-label="Hougang flat project summary">
               <li>
-                <span class="fact-label">Reported renovation budget</span>
-                <strong>S$500,000</strong>
+                <span class="fact-label">Reported cost</span>
+                <strong>About S$500,000, including furniture</strong>
               </li>
               <li>
                 <span class="fact-label">Location &amp; coverage</span>
@@ -1122,31 +1130,31 @@
               </li>
               <li>
                 <span class="fact-label">Flat type &amp; floor area</span>
-                <span><span class="confirm-tag">[Confirm with Reborn]</span></span>
+                <span>5-room DBSS flat, 1,206 sq ft</span>
               </li>
               <li>
-                <span class="fact-label">Renovation duration</span>
-                <span><span class="confirm-tag">[Confirm with Reborn]</span></span>
+                <span class="fact-label">Renovation time</span>
+                <span>About one year</span>
               </li>
               <li>
-                <span class="fact-label">Headline architectural &amp; carpentry works</span>
-                <span><span class="confirm-tag">[Confirm with Reborn]</span></span>
+                <span class="fact-label">Recognition</span>
+                <span>Home &amp; Decor Top of the Class 2027, Best Maximalist</span>
               </li>
             </ul>
 
             <article class="story-chapter" data-chapter="0">
-              <h3>Before · Stripped back to structure</h3>
-              <p>Old partitions, tired tiles and dated wiring are cleared so the floorplan can breathe and daylight reaches deeper into the home.</p>
+              <h3>On paper</h3>
+              <p>The design plan was changed nearly 40 times before it was settled, Mothership reported.</p>
             </article>
 
             <article class="story-chapter is-active" data-chapter="1">
-              <h3>Mid-Build · Carpentry &amp; services</h3>
-              <p>New plumbing, electrical routing, masonry and custom woodwork are built cleanly around how the household actually lives.</p>
+              <h3>On site</h3>
+              <p>The work took about a year, with custom marble-patterned slabs and tile work the biggest cost.</p>
             </article>
 
             <article class="story-chapter" data-chapter="2">
-              <h3>After · A calm home, reborn</h3>
-              <p>Warm surfaces, quiet lighting and crisp junctions come together for handover—ready for the next decade of family living.</p>
+              <h3>At home</h3>
+              <p>Spa-style bathrooms, a gaming room and a starry-sky ceiling, in a flat Hengky designed for himself and his wife.</p>
             </article>
           </div>
         </div>
@@ -1206,6 +1214,7 @@
       <div class="container process-split">
         <div>
           <h2 id="process-heading" class="editorial-h2">How it works, from first chat to key handover.</h2>
+          <p><strong>Sample steps, to be confirmed</strong> with Reborn Interior.</p>
 
           <ol class="chapter-list">
             <li>
@@ -1262,7 +1271,7 @@
           <div class="rating-stars" aria-label="5.0 out of 5 stars">★★★★★</div>
           <h2 id="reviews-heading" class="rating-title">5.0 stars from 239 Google reviews</h2>
           <p class="rating-desc">
-            Verified Google rating for Reborn Interior at Boon Lay Way, Singapore (checked 22 Dec 2026). Individual homeowner reviews can be linked directly once approved.
+            Google rating for Reborn Interior at Boon Lay Way, Singapore (checked 22 Dec 2026). Individual homeowner reviews can be linked directly once approved.
           </p>
           <a class="btn-primary" href="https://wa.me/6581170774?text=Hi%20Reborn%20Interior%2C%20I%27d%20like%20to%20enquire%20about%20a%20home%20renovation%20quote." target="_blank" rel="noopener noreferrer">Get a quote on WhatsApp</a>
         </div>
@@ -1328,7 +1337,7 @@
         <dl class="contact-strip" id="contact" aria-label="Reborn Interior contact details">
           <div class="contact-item">
             <dt>Studio Address</dt>
-            <dd>Boon Lay Way, Singapore</dd>
+            <dd>18 Boon Lay Way, #01-98B Tradehub 21, Singapore 609966</dd>
           </div>
           <div class="contact-item">
             <dt>WhatsApp</dt>
@@ -1440,9 +1449,9 @@
 
         var idx = clamped < 33 ? 0 : (clamped < 68 ? 1 : 2);
         var labels = [
-          clamped + '% Reborn · Before (Bare shell)',
-          clamped + '% Reborn · Mid-build progress',
-          clamped + '% Reborn · Finished home'
+          clamped + '% · Design sketch',
+          clamped + '% · Taking shape',
+          clamped + '% · Finished room'
         ];
         if (wipeReadout) wipeReadout.textContent = labels[idx];
 
@@ -1525,6 +1534,15 @@
         if (!ticking) {
           ticking = true;
           window.requestAnimationFrame(function () {
+
+            // Phones: the picture is not pinned, so finish while it is still on screen
+            if (getComputedStyle(wipeFrame.closest('.reborn-stage-sticky')).position !== 'sticky') {
+              var fr = wipeFrame.getBoundingClientRect();
+              var mid = (fr.top + fr.height / 2) / (window.innerHeight || 800);
+              setWipe(8 + Math.max(0, Math.min(1, (0.78 - mid) / 0.36)) * 92);
+              ticking = false;
+              return;
+            }
             var rect = storyBand.getBoundingClientRect();
             var vh = window.innerHeight || 800;
             var travel = Math.max(1, rect.height - vh * 0.6);

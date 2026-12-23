@@ -446,7 +446,7 @@
       }
       .assembly-stage-wrap {
         position: sticky;
-        top: 88px;
+        top: 120px;
       }
     }
 
@@ -942,6 +942,14 @@
 
     @media (min-width: 768px) { .mobile-cta-bar { display: none; } }
 
+
+    /* Disclosure bar stays visible while scrolling */
+    html { scroll-padding-top: 64px; }
+    .preview-bar { position: sticky; top: 0; z-index: 95; height: 32px; padding: 0 8px; line-height: 31px; font-size: 12px; letter-spacing: 0; white-space: nowrap; overflow: hidden; }
+    .site-header { top: 32px; }
+    .mobile-nav { max-height: calc(100vh - 100px); overflow-y: auto; }
+    @media (max-width: 359px) { .preview-bar { font-size: 11px; } }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .assembly-step, .btn-primary, .btn-secondary, .mobile-cta-bar { transition: none !important; }
@@ -992,7 +1000,7 @@
         <div>
           <h1>Careful renovation, easy to start.</h1>
           <p class="hero-lead">
-            Interior design and renovation for HDB, BTO, resale flats and condos in Singapore. Clear measurements, tidy workmanship, and a straightforward quote from the first message.
+            Interior design and renovation for homes and offices in Singapore, from resale flats and BTOs to condos. Send your floorplan on WhatsApp to get started.
           </p>
           <div class="hero-actions">
             <a class="btn-primary" href="https://wa.me/6587728809?text=Hi%20Pixel%20Interior%2C%20I%27d%20like%20to%20enquire%20about%20a%20home%20renovation%20quote." target="_blank" rel="noopener noreferrer">Get a quote on WhatsApp</a>
@@ -1028,7 +1036,7 @@
       <div class="container">
         <div class="section-head">
           <h2 id="assembly-heading">Watch a bare BTO flat sharpen into a finished home.</h2>
-          <p>Scroll through the three stages—or scrub below—to see raw Singapore BTO concrete assemble into architectural grid blocks and a completed living room.</p>
+          <p>Scroll, or drag the slider, to see a bare concrete flat turn into a finished living room.</p>
         </div>
 
         <div class="assembly-layout">
@@ -1063,7 +1071,7 @@
           <div class="assembly-steps">
             <article class="assembly-step is-active" data-step="0">
               <h3>Bare concrete mapped on the grid</h3>
-              <p>Before hacking or carpentry begins, floorplan clearances, door swings, air-con trunking and electrical sockets are checked down to the millimetre.</p>
+              <p>Before hacking or carpentry begins, floorplan clearances, door swings, air-con trunking and electrical sockets are measured and marked.</p>
             </article>
 
             <article class="assembly-step" data-step="1">
@@ -1182,6 +1190,7 @@
       <div class="container">
         <div class="section-head">
           <h2 id="process-heading">Four straightforward steps from floorplan to handover.</h2>
+          <p><strong>Sample steps, to be confirmed</strong> with Pixel Interior.</p>
         </div>
 
         <div class="process-grid">
@@ -1215,7 +1224,7 @@
           </div>
           <div class="rating-copy">
             <h2 id="reviews-heading">5.0 stars from 24 Google reviews</h2>
-            <p>Verified Google rating for Pixel Interior in Woodlands, Singapore (checked 22 Dec 2026). Real homeowner reviews can be linked directly here once approved.</p>
+            <p>Google rating for Pixel Interior in Woodlands, Singapore (checked 22 Dec 2026). Real homeowner reviews can be linked directly here once approved.</p>
           </div>
           <div>
             <a class="btn-primary" href="https://wa.me/6587728809?text=Hi%20Pixel%20Interior%2C%20I%27d%20like%20to%20enquire%20about%20a%20home%20renovation%20quote." target="_blank" rel="noopener noreferrer">Get a quote on WhatsApp</a>
@@ -1457,6 +1466,15 @@
         if (!ticking) {
           ticking = true;
           window.requestAnimationFrame(function () {
+
+            // Phones: the picture is not pinned, so finish while it is still on screen
+            if (getComputedStyle(viewport.closest('.assembly-stage-wrap')).position !== 'sticky') {
+              var fr = viewport.getBoundingClientRect();
+              var mid = (fr.top + fr.height / 2) / (window.innerHeight || 800);
+              renderAssembly(0 + Math.max(0, Math.min(1, (0.78 - mid) / 0.36)) * 100);
+              ticking = false;
+              return;
+            }
             var rect = assemblySection.getBoundingClientRect();
             var vh = window.innerHeight || 800;
             var travel = Math.max(1, rect.height - vh * 0.55);
